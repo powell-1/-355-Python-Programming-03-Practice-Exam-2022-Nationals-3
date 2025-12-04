@@ -1,0 +1,80 @@
+class character:
+    def __init__(self, name, id_number):
+        self.name = name
+        self.id_number = id_number
+class hero(character):
+    def __init__(self, name, id_number, level,loot):
+        super().__init__(name, id_number)
+        self.level = level
+        self.loot = loot
+class boss(character):
+     def __init__(self, name, id_number, hp, attack_damage, level, lifespan):
+        super().__init__(name, id_number)
+        self.level= level
+        self.hp = hp
+        self.attack_damage = attack_damage
+        self.lifespan = lifespan
+
+Hero_A = hero(name = "", id_number = int, level = int, loot = int)
+Boss_A= boss(name = "", id_number = int, level = int, hp = int, attack_damage = int, lifespan = int)
+print("Hero Data Entry:")
+while True:
+    Hero_A.name = input("Enter your Hero's name: ")
+    if Hero_A.name.isalpha():
+        break
+    print("Incorrect. Use only letters for your name")
+while True:
+    Hero_A.id_number = input("Enter your Hero's ID Number:")
+    if Hero_A.id_number != int:
+        break
+    print("Incorrect. Use a number for your ID")
+
+while True:
+    Hero_A.level = input("Enter your Hero's Level: ")
+    if Hero_A.level != int:
+        break
+    print("Incorrect. Use a number for your level")
+
+while True:
+    Hero_A.loot = input("Enter your Hero's Loot level:")
+    if Hero_A.loot != int:
+        break
+    print("Incorrect. Use a number for your loot level")
+
+
+print("Boss Data Entry:")
+
+while True:
+    Boss_A.name = input("Enter your Boss' name:")
+    if Boss_A.name.isalpha():
+        break
+    print("Incorrect. Use only letters for your name")
+
+while True:
+    Boss_A.id_number = input("Enter your Boss' ID Number:")
+    if Boss_A.id_number != int:
+        break
+    print("Incorrect. Use a number for your ID")
+
+while True:
+    Boss_A.level = input("Enter your Boss' Level: ")
+    if Boss_A.level != int:
+        break
+    print("Incorrect. Use a number for your level")
+
+while True:
+    Boss_A.hp = input("Enter your Boss' hp:")
+    if Boss_A.hp != int:
+        break
+    print("Incorrect. Use a number for your hp")
+
+while True:
+    Boss_A.attack_damage = input("Enter your Boss' attack damage:")
+    if Boss_A.attack_damage != int:
+        break
+    print("Incorrect. Use a number for your attack damage")
+
+Boss_A.lifespan = round(int(Boss_A.hp)/300, 2)
+
+print("\n Hero Information:\n", f"Name: {Hero_A.name} \n", f"ID Number: {Hero_A.id_number} \n", f"Level: {Hero_A.level} \n", f"Loot level: {Hero_A.loot} \n")
+print("Boss Information:\n", f"Name: {Boss_A.name} \n", f"ID Number: {Boss_A.id_number} \n", f"Level: {Boss_A.level} \n", f"HP: {Boss_A.hp} \n", f"Attack Damage: {Boss_A.attack_damage} \n", f"Lifespan: {Boss_A.lifespan} attacks \n")
